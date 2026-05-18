@@ -1,0 +1,87 @@
+{
+  "project_info": {
+    "project_number": "1099109567930",
+    "firebase_url": "https://buystars-qa-staging-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "buystars-qa-staging",
+    "storage_bucket": "buystars-qa-staging.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1099109567930:android:868ac3a8e014b6c2642183",
+        "android_client_info": {
+          "package_name": "com.buystars.ludopanti.qa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_rs6pcQofpduIc36xeSG6rDyoSov9MM8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1099109567930:android:f5b0823b7e8dac02642183",
+        "android_client_info": {
+          "package_name": "com.buystars.meena.qa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_rs6pcQofpduIc36xeSG6rDyoSov9MM8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1099109567930:android:dc8af2f1d42f3e35642183",
+        "android_client_info": {
+          "package_name": "com.buystars.pro.tf.qa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_rs6pcQofpduIc36xeSG6rDyoSov9MM8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1099109567930:android:4dddb63a30e56a88642183",
+        "android_client_info": {
+          "package_name": "com.buystars.pro.tf.qa.debug"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_rs6pcQofpduIc36xeSG6rDyoSov9MM8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

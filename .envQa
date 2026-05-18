@@ -1,0 +1,5 @@
+ENV = QA
+APP_TYPE = "TRADEANDFANTASY"
+FRESH_DESK = "Awfvhj7PKNNQmena2CN"
+GOOGLE_WEB_CLIENT_ID = "587567087691-ecl2nghk15gj9bupqebs6r7es3d64bsv.apps.googleusercontent.com"
+IOS_CLIENT_ID = "818182852883-f9lkukpsj6rfnl2r7kjuefc3u7lu137b.apps.googleusercontent.com"

@@ -1,0 +1,92 @@
+diff --git a/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/animated/NativeAnimatedNodesManager.kt b/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/animated/NativeAnimatedNodesManager.kt
+index 5169daf..d33cc8a 100644
+--- a/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/animated/NativeAnimatedNodesManager.kt
++++ b/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/animated/NativeAnimatedNodesManager.kt
+@@ -343,27 +343,36 @@ public class NativeAnimatedNodesManager(
+ 
+   @UiThread
+   public fun connectAnimatedNodes(parentNodeTag: Int, childNodeTag: Int): Unit {
+-    val parentNode =
+-        animatedNodes.get(parentNodeTag)
+-            ?: throw JSApplicationIllegalArgumentException(
+-                ("connectAnimatedNodes: Animated node with tag (parent) [${parentNodeTag}] does not exist"))
+-    val childNode =
+-        animatedNodes.get(childNodeTag)
+-            ?: throw JSApplicationIllegalArgumentException(
+-                ("connectAnimatedNodes: Animated node with tag (child) [${childNodeTag}] does not exist"))
++    val parentNode = animatedNodes.get(parentNodeTag)
++    val childNode = animatedNodes.get(childNodeTag)
++    if (parentNode == null) {
++      ReactSoftExceptionLogger.logSoftException(
++          TAG,
++          ReactNoCrashSoftException(
++              ("connectAnimatedNodes: Animated node with tag (parent) [${parentNodeTag}] does not exist, skipping")))
++      return
++    }
++    if (childNode == null) {
++      ReactSoftExceptionLogger.logSoftException(
++          TAG,
++          ReactNoCrashSoftException(
++              ("connectAnimatedNodes: Animated node with tag (child) [${childNodeTag}] does not exist, skipping")))
++      return
++    }
+     parentNode.addChild(childNode)
+     updatedNodes.put(childNodeTag, childNode)
+   }
+ 
+   public fun disconnectAnimatedNodes(parentNodeTag: Int, childNodeTag: Int): Unit {
+-    val parentNode =
+-        animatedNodes.get(parentNodeTag)
+-            ?: throw JSApplicationIllegalArgumentException(
+-                ("disconnectAnimatedNodes: Animated node with tag (parent) [${parentNodeTag}] does not exist"))
+-    val childNode =
+-        animatedNodes.get(childNodeTag)
+-            ?: throw JSApplicationIllegalArgumentException(
+-                ("disconnectAnimatedNodes: Animated node with tag (child) [${childNodeTag}] does not exist"))
++    val parentNode = animatedNodes.get(parentNodeTag)
++    val childNode = animatedNodes.get(childNodeTag)
++    if (parentNode == null || childNode == null) {
++      ReactSoftExceptionLogger.logSoftException(
++          TAG,
++          ReactNoCrashSoftException(
++              ("disconnectAnimatedNodes: Animated node (parent [$parentNodeTag] or child [$childNodeTag]) does not exist, skipping")))
++      return
++    }
+     parentNode.removeChild(childNode)
+     updatedNodes.put(childNodeTag, childNode)
+   }
+diff --git a/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/fabric/mounting/SurfaceMountingManager.java b/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/fabric/mounting/SurfaceMountingManager.java
+index 04915c4..114d89d 100644
+--- a/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/fabric/mounting/SurfaceMountingManager.java
++++ b/node_modules/react-native/ReactAndroid/src/main/java/com/facebook/react/fabric/mounting/SurfaceMountingManager.java
+@@ -338,8 +338,19 @@ public class SurfaceMountingManager {
+     if (isStopped()) {
+       return;
+     }
+ 
+-    ViewState parentViewState = getViewState(parentTag);
++    final ViewState parentViewState;
++    final ViewState viewState;
++    try {
++      parentViewState = getViewState(parentTag);
++      viewState = getViewState(tag);
++    } catch (RetryableMountingLayerException e) {
++      // Fabric can race with unmounts during fast transitions/animations, producing mount
++      // instructions that reference a tag that no longer exists. Avoid crashing the app; log and
++      // skip this mount item.
++      ReactSoftExceptionLogger.logSoftException(TAG, e);
++      return;
++    }
+     if (!(parentViewState.mView instanceof ViewGroup)) {
+       String message =
+           "Unable to add a view into a view that is not a ViewGroup. ParentTag: "
+@@ -351,9 +362,8 @@ public class SurfaceMountingManager {
+       throw new IllegalStateException(message);
+     }
+     final ViewGroup parentView = (ViewGroup) parentViewState.mView;
+-    ViewState viewState = getViewState(tag);
+     final View view = viewState.mView;
+     if (view == null) {
+       throw new IllegalStateException(
+           "Unable to find view for viewState " + viewState + " and tag " + tag);
+     }

@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Baatein</string>
+    <string name="facebook_app_id">965634792633755</string>
+    <string name="facebook_client_token">d43ad387a4dfc398de0db62abe6650d3</string>
+    <string name="fb_login_protocol_scheme">fb457364977421994</string>
+    <string name="partnerKey">Uaw9F545e67ef9be94579840c1b24bf06887f</string>
+    <string name="appCenterCrashes_whenToSendCrashes" moduleConfig="true" translatable="false">DO_NOT_ASK_JAVASCRIPT</string>
+    <string name="appCenterAnalytics_whenToEnableAnalytics" moduleConfig="true" translatable="false">ALWAYS_SEND</string>
+    <string moduleConfig="true" name="CodePushServerUrl">https://api.revopush.org</string>
+    <string moduleConfig="true" name="CodePushDeploymentKey">hhopFqD1dZk6AIqJW6MFEqfV3HdYEy9fUPpAMl</string>
+    <string name="timer_start">Start</string>
+    <!-- xshBs8a50bb7fb0f846bdb4e12b19def63c8b for playstore change this  -->
+</resources>

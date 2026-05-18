@@ -1,0 +1,115 @@
+{
+  "project_info": {
+    "project_number": "818182852883",
+    "firebase_url": "https://baatein-prod-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "baatein-prod",
+    "storage_bucket": "baatein-prod.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:818182852883:android:52c04c6ec106f4b18f0ae6",
+        "android_client_info": {
+          "package_name": "com.baatein.ai"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "818182852883-31fg9ortipt2vuhptmem8rrr03t684si.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.baatein.ai",
+            "certificate_hash": "b0d3dc928322b518b9f20d54157f4cdd865b6e40"
+          }
+        },
+        {
+          "client_id": "818182852883-8d1maa134g9bd1edofrjpasgocffaa47.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.baatein.ai",
+            "certificate_hash": "8b6c1af74f90c9ec1fc2b3723b4333d81c3820b6"
+          }
+        },
+        {
+          "client_id": "818182852883-kga0cssh5ls5ajjpb56cdtmjhl9ksi5g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.baatein.ai",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "818182852883-cof7u0rqpc9i2934jkjo4jl8all0plgs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3wLjo0hOftyvLqt4-1toM4c7RYKm8Oyk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "818182852883-cof7u0rqpc9i2934jkjo4jl8all0plgs.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "818182852883-f9lkukpsj6rfnl2r7kjuefc3u7lu137b.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.baatein.ai"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:818182852883:android:49b7c04d55c431b58f0ae6",
+        "android_client_info": {
+          "package_name": "com.baatein.ai.qa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "818182852883-pehu3qvvk8skhk15du9cj178jvisb8ou.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.baatein.ai.qa",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "818182852883-cof7u0rqpc9i2934jkjo4jl8all0plgs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3wLjo0hOftyvLqt4-1toM4c7RYKm8Oyk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "818182852883-cof7u0rqpc9i2934jkjo4jl8all0plgs.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "818182852883-f9lkukpsj6rfnl2r7kjuefc3u7lu137b.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.baatein.ai"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

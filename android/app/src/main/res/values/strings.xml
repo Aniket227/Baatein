@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Baatein</string>
+    <string name="facebook_app_id">794974128153638</string>
+    <string name="facebook_client_token">your_facebook_client_token_here</string>
+    <string name="partnerKey">9JCNI23c06cbe01374ac89828ca861ce821ca</string>
+    <string moduleConfig="true" name="CodePushDeploymentKey">hhopFqD1dZk6AIqJW6MFEqfV3HdYEy9fUPpAMl</string>
+</resources>

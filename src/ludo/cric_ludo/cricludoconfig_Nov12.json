@@ -1,0 +1,73 @@
+{
+    "betweenDiceRollsTimeLimit": 3,
+    "bonusRunsOnHome": 20,
+    "botMoveTimeLimit": 2,
+    "diceRollDelayTimeLimit": 1,
+    "extraRollOnSix": true,
+    "gameStartCountDownLimit": 3,
+    "homeLineCellCount": 5,
+    "homeTokensLimit": 6,
+    "mainLineCellCount": 32,
+    "maxUsersMoves": 18,
+    "playerMoveTimeLimit": 20,
+    "playerTimeBankTimeLimit": 60,
+    "playerTokenMoveTimeLimit": 10,
+    "progressTargetCount": 36,
+    "specialCellTypes": {
+        "cricBowled": [
+            "Main_7",
+            "Main_16",
+            "Main_23",
+            "Main_32",
+            "Home_1_4",
+            "Home_2_4"
+        ],
+        "cricFour": [
+            "Main_3",
+            "Main_12",
+            "Main_19",
+            "Main_28"
+        ],
+        "cricSix": [
+            "Main_5",
+            "Main_14",
+            "Main_21",
+            "Main_30"
+        ],
+        "cricStars": [
+            "Main_2",
+            "Main_13",
+            "Main_18",
+            "Main_29"
+        ],
+        "cricThree": [
+            "Main_6",
+            "Main_10",
+            "Main_22",
+            "Main_26"
+        ],
+        "cricTwo": [
+            "Main_8",
+            "Main_24",
+            "Home_1_3",
+            "Home_2_3"
+        ],
+        "cricOne": [
+            "Home_1_2",
+            "Home_1_5",
+            "Home_2_2",
+            "Home_2_5"
+        ]
+    },
+    "tokensPerUserCount": 6,
+    "tokensReadyAtGameStart": 2,
+    "usersColourCodes": [
+        "RED",
+        "GREEN",
+        "YELLOW",
+        "BLUE"
+    ],
+    "usersCount": 2,
+    "waitTime": 30000,
+    "welcomeScreenTimeLimit": 30
+}

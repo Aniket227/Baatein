@@ -1,0 +1,59 @@
+diff --git a/node_modules/react-native-screens/android/src/main/cpp/NativeProxy.cpp b/node_modules/react-native-screens/android/src/main/cpp/NativeProxy.cpp
+index e21c674..67e9b44 100644
+--- a/node_modules/react-native-screens/android/src/main/cpp/NativeProxy.cpp
++++ b/node_modules/react-native-screens/android/src/main/cpp/NativeProxy.cpp
+@@ -29,8 +29,21 @@ void NativeProxy::registerNatives() {
+ void NativeProxy::nativeAddMutationsListener(
+     jni::alias_ref<facebook::react::JFabricUIManager::javaobject>
+         fabricUIManager) {
+-  auto uiManager =
+-      fabricUIManager->getBinding()->getScheduler()->getUIManager();
++  if (!fabricUIManager) {
++    return;
++  }
++  auto binding = fabricUIManager->getBinding();
++  if (!binding) {
++    return;
++  }
++  auto scheduler = binding->getScheduler();
++  if (!scheduler) {
++    return;
++  }
++  auto uiManager = scheduler->getUIManager();
++  if (!uiManager) {
++    return;
++  }
+ 
+   if (!screenRemovalListener_) {
+     screenRemovalListener_ =
+@@ -53,6 +66,9 @@ void NativeProxy::nativeAddMutationsListener(
+ }
+ 
+ void NativeProxy::cleanupExpiredMountingCoordinators() {
++  if (!javaPart_) {
++    return;
++  }
+   coordinatorsWithMountingOverrides_.erase(
+       std::remove_if(
+           coordinatorsWithMountingOverrides_.begin(),
+diff --git a/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreensModule.kt b/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreensModule.kt
+index eaf2f67..929bf3c 100644
+--- a/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreensModule.kt
++++ b/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreensModule.kt
+@@ -64,9 +64,13 @@ class ScreensModule(
+     private fun setupFabric() {
+         if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
+             val fabricUIManager =
+-                UIManagerHelper.getUIManager(reactContext, UIManagerType.FABRIC) as FabricUIManager
+-            proxy?.apply {
+-                nativeAddMutationsListener(fabricUIManager)
++                UIManagerHelper.getUIManager(reactContext, UIManagerType.FABRIC) as? FabricUIManager
++            if (fabricUIManager != null) {
++                try {
++                    proxy?.nativeAddMutationsListener(fabricUIManager)
++                } catch (e: Exception) {
++                    Log.w("[RNScreens]", "setupFabric failed (Fabric may not be ready): ${e.message}")
++                }
+             }
+         }
+     }

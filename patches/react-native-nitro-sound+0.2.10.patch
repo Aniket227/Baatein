@@ -1,0 +1,26 @@
+diff --git a/node_modules/react-native-nitro-sound/android/src/main/java/com/margelo/nitro/audiorecorderplayer/SoundPackage.kt b/node_modules/react-native-nitro-sound/android/src/main/java/com/margelo/nitro/audiorecorderplayer/SoundPackage.kt
+index 3577257..ae4c6f3 100644
+--- a/node_modules/react-native-nitro-sound/android/src/main/java/com/margelo/nitro/audiorecorderplayer/SoundPackage.kt
++++ b/node_modules/react-native-nitro-sound/android/src/main/java/com/margelo/nitro/audiorecorderplayer/SoundPackage.kt
+@@ -1,5 +1,6 @@
+ package com.margelo.nitro.sound
+ 
++import android.util.Log
+ import com.facebook.react.BaseReactPackage
+ import com.facebook.react.bridge.NativeModule
+ import com.facebook.react.bridge.ReactApplicationContext
+@@ -19,7 +20,13 @@ class SoundPackage : BaseReactPackage() {
+ 
+     companion object {
+         init {
+-            System.loadLibrary("NitroSound")
++            try {
++                System.loadLibrary("NitroSound")
++            } catch (e: UnsatisfiedLinkError) {
++                // Prevent app-start crash if the ABI split is missing the library.
++                // NitroSound features will be unavailable in this session.
++                Log.e("NitroSound", "Failed to load libNitroSound.so", e)
++            }
+         }
+     }
+ }

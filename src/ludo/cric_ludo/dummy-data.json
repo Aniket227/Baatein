@@ -1,0 +1,187 @@
+{
+    "dummy_initial_game_state": {
+        "cric-ludo": {
+            "games": {
+                "game1": {
+                    "game_state": "INITIALISED",
+                    "game_config": {
+                        "main_line_cell_count": 32,
+                        "home_line_cell_count": 5,
+                        "users_count": 2,
+                        "tokens_per_user_count": 5,
+                        "tokens_ready_at_game_start": 2,
+                        "progress_target_count": 37,
+                        "users_colour_codes": [
+                            "RED, GREEN"
+                        ],
+                        "max_users_moves": 30,
+                        "welcome_screen_time_limit": 10,
+                        "player_dice_move_time_limit": 10,
+                        "player_time_bank_time_limit": 60,
+                        "player_token_move_time_limit": 10,
+                        "between_dice_rolls_time_limit": 10,
+                        "special_cell_types": {
+                            "cric_six": [
+                                3,
+                                6,
+                                9,
+                                15
+                            ],
+                            "cric_four": [
+                                4,
+                                11,
+                                15,
+                                18
+                            ],
+                            "cric_bowled": [
+                                5,
+                                10,
+                                20
+                            ]
+                        }
+                    },
+                    "userA": {
+                        "connectivity_state": "DISCONNECTED",
+                        "id": "userA",
+                        "state": "WAITING",
+                        "start_cell_number": 2,
+                        "score": 0,
+                        "time_bank": 60,
+                        "move": "",
+                        "tokens": {
+                            "token1": {
+                                "progress": 0,
+                                "main_line_position": 0,
+                                "home_line_position": 0,
+                                "state": "READY"
+                            }
+                        }
+                    },
+                    "userB": {
+                        "connectivity_state": "DISCONNECTED",
+                        "id": "userB",
+                        "state": "WAITING",
+                        "start_cell_number": 18,
+                        "score": 0,
+                        "time_bank": 60,
+                        "move": "",
+                        "tokens": {
+                            "token1": {
+                                "progress": 0,
+                                "main_line_position": 17,
+                                "home_line_position": 0,
+                                "state": "READY"
+                            }
+                        }
+                    },
+                    "users": [
+                        "userA",
+                        "userB"
+                    ],
+                    "game_events": {
+                        "dice_roll": 0,
+                        "turn": ""
+                    },
+                    "game_winners": {}
+                }
+            }
+        }
+    },
+    "dummy_data_two_users": {
+        "hand-cricket": {
+            "ludoDummyConfig": {
+                "mainLineCellCount": 32,
+                "homeLineCellCount": 5,
+                "usersCount": 2,
+                "startCellsonMainLine": [
+                    2,
+                    18
+                ],
+                "tokensPerUserCount": 5,
+                "tokensReadyAtGameStart": 2,
+                "progressTargetCount": 37,
+                "usersColourCodes": [
+                    "RED",
+                    "GREEN"
+                ],
+                "maxUsersMoves": 30,
+                "welcomeScreenTimeLimit": 10,
+                "playerDiceMoveTimeLimit": 10,
+                "playerTimeBankTimeLimit": 60,
+                "playerTokenMoveTimeLimit": 10,
+                "betweenDiceRollsTimeLimit": 10,
+                "homeTokensLimit": 6,
+                "specialCellTypes": {
+                    "cricSix": [
+                        3,
+                        6,
+                        9,
+                        15
+                    ],
+                    "cricFour": [
+                        4,
+                        11,
+                        15,
+                        18
+                    ],
+                    "cricBowled": [
+                        5,
+                        10,
+                        20
+                    ]
+                }
+            },
+            "games": {
+                "game1": {
+                    "rules": {
+                        "abc": "xyz"
+                    },
+                    "gameUpdates": {
+                        "users": {
+                            "userA": {
+                                "displayName": "97*****530",
+                                "timeStamp": "30/07/2024, 02:39:41"
+                            },
+                            "userB": {
+                                "displayName": "77****710",
+                                "iuSkill": "SKILL_1",
+                                "timeStamp": "30/07/2024, 02:40:00"
+                            }
+                        }
+                    },
+                    // need to create all below
+                    "gameState": "INITIALISED",
+                    "userA": {
+                        "connectivityState": "DISCONNECTED",
+                        "id": "userA",
+                        "state": "WAITING",
+                        "startCellNumber": 18,
+                        "score": 0,
+                        "displayName": "77****710",
+                        "timeBank": 60,
+                        "move": ""
+                    },
+                    "userB": {
+                        "connectivityState": "DISCONNECTED",
+                        "id": "userB",
+                        "state": "WAITING",
+                        "startCellNumber": 2,
+                        "score": 0,
+                        "isWinner": false,
+                        "timeBank": 60,
+                        "move": ""
+                    },
+                    "users": [
+                        "userA",
+                        "userB"
+                    ],
+                    "gameEvents": {
+                        "diceRollValue": 0,
+                        "turn": ""
+                    },
+                    "gameWinners": {}
+                }
+            }
+        }
+    }
+}

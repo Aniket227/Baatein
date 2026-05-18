@@ -1,0 +1,6 @@
+ENV = PROD
+APP_TYPE = "TRADEANDFANTASY"
+FRESH_DESK = "Awfvhj7PKNNQmena2CN"
+GOOGLE_WEB_CLIENT_ID = "818182852883-cof7u0rqpc9i2934jkjo4jl8all0plgs.apps.googleusercontent.com"
+IOS_CLIENT_ID = "818182852883-f9lkukpsj6rfnl2r7kjuefc3u7lu137b.apps.googleusercontent.com"
+HYPER_CLIENT_ID = "Baatein"
